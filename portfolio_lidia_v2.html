@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lídia Milette Artigas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F8F6F1;
+  --ink: #1C1C1A;
+  --muted: #999690;
+  --rule: rgba(28,28,26,0.1);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── LAYOUT ── */
+.page { max-width: 960px; margin: 0 auto; padding: 0 2.5rem; }
+
+/* ── NAV ── */
+nav {
+  padding: 2.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.nav-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+.nav-right {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-right a {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.nav-right a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 2.5rem 6rem;
+  max-width: 960px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--rule);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 740px;
+}
+.hero h1 em { font-style: italic; }
+.hero-sub {
+  margin-top: 2rem;
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+.hero-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 420px;
+}
+.hero-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.15rem;
+  min-width: 180px;
+}
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── WORK INDEX ── */
+.work-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.category-block {
+  border-bottom: 1px solid var(--rule);
+}
+
+.category-header {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2rem;
+  padding: 2.2rem 0 1.6rem;
+  cursor: pointer;
+  user-select: none;
+}
+.category-header:hover .cat-name { color: var(--ink); }
+
+.cat-index {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  padding-top: 0.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.cat-index .toggle {
+  transition: transform 0.3s;
+  display: inline-block;
+}
+.category-block.open .cat-index .toggle { transform: rotate(45deg); }
+
+.cat-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  transition: color 0.25s;
+  line-height: 1.2;
+}
+.category-block.open .cat-name { color: var(--ink); }
+
+.cat-body {
+  display: none;
+  padding-bottom: 2rem;
+}
+.category-block.open .cat-body { display: block; }
+
+/* Project rows */
+.project-list { display: flex; flex-direction: column; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+  align-items: baseline;
+  transition: opacity 0.2s;
+}
+.project-row:hover { opacity: 0.6; }
+.project-row a { display: contents; }
+
+.proj-brand {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.proj-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+}
+.proj-type {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── ABOUT ── */
+.about-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.about-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.3rem;
+}
+.about-text p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 520px;
+  margin-bottom: 1rem;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-text a { border-bottom: 1px solid var(--rule); transition: border-color 0.2s; }
+.about-text a:hover { border-color: var(--ink); }
+
+/* ── CONTACT ── */
+.contact-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5rem 2.5rem 6rem;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 2rem;
+}
+.contact-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.3rem;
+}
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.contact-link {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color 0.2s;
+}
+.contact-link:hover { color: var(--ink); }
+.contact-link span { font-family: var(--sans); font-size: 12px; font-style: normal; opacity: 0; transition: opacity 0.2s; }
+.contact-link:hover span { opacity: 1; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.6rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  max-width: 960px;
+  margin: 0 auto;
+}
+footer span { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  nav, .hero, .work-section, .about-section, .contact-section { padding-left: 1.4rem; padding-right: 1.4rem; }
+  .hero h1 { font-size: 2.4rem; }
+  .hero-sub { flex-direction: column; gap: 1.5rem; }
+  .category-header, .project-row, .about-section, .contact-section { grid-template-columns: 1fr; }
+  .cat-index, .proj-type, .about-label, .contact-label { display: none; }
+  footer { padding-left: 1.4rem; padding-right: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Lídia Milette Artigas</span>
+  <ul class="nav-right">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>Consumer brand creative<br>with a <em>strategist's instinct.</em></h1>
+  <div class="hero-sub">
+    <p class="hero-desc">
+      Food. Beauty. Personal care. I develop campaigns for the brands people live with — from brief to final frame. Based in Barcelona, working across markets.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">Brand Strategy</span>
+      <span class="hero-tag">Creative Direction</span>
+      <span class="hero-tag">PR Activations</span>
+      <span class="hero-tag">Influencer Strategy</span>
+      <span class="hero-tag">Content &amp; Copy</span>
+    </div>
+  </div>
+</header>
+
+<!-- WORK INDEX -->
+<main class="work-section" id="work">
+
+  <!-- STRATEGY & CAMPAIGNS -->
+  <div class="category-block open">
+    <div class="category-header" onclick="toggle(this)">
+      <div class="cat-index"><span class="toggle">+</span> Strategy</div>
+      <div class="cat-name">Campaigns &amp; Activations</div>
+    </div>
+    <div class="cat-body">
+      <div class="project-list">
+        <div class="project-row">
+          <span class="proj-brand">Skincare</span>
+          <span class="proj-title">Soft Is The New Strong — Museum of Overcomplication</span>
+          <span class="proj-type">PR Activation · Experiential</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Beauty</span>
+          <span class="proj-title">The Glow Games — Two-Act Influencer Treasure Hunt</span>
+          <span class="proj-type">Influencer · Retail · NFC</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Unilever</span>
+          <span class="proj-title">Consumer Goods Campaign Work</span>
+          <span class="proj-type">Social · Brand Strategy</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Danone</span>
+          <span class="proj-title">Brand Content &amp; Social Creative</span>
+          <span class="proj-type">Content · Social</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Pastas Gallo</span>
+          <span class="proj-title">Campaign Creative</span>
+          <span class="proj-type">FMCG · Social</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Gallina Blanca</span>
+          <span class="proj-title">Campaign Creative</span>
+          <span class="proj-type">FMCG · Content</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIOVISUAL -->
+  <div class="category-block">
+    <div class="category-header" onclick="toggle(this)">
+      <div class="cat-index"><span class="toggle">+</span> Audiovisual</div>
+      <div class="cat-name">Video &amp; Direction</div>
+    </div>
+    <div class="cat-body">
+      <div class="project-list">
+        <div class="project-row">
+          <span class="proj-brand">Vimeo</span>
+          <span class="proj-title"><a href="https://vimeo.com/lidiamiletteartigas" target="_blank">Audiovisual Portfolio →</a></span>
+          <span class="proj-type">Narrative · Branded</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITING -->
+  <div class="category-block">
+    <div class="category-header" onclick="toggle(this)">
+      <div class="cat-index"><span class="toggle">+</span> Writing</div>
+      <div class="cat-name">Fiction &amp; Essays</div>
+    </div>
+    <div class="cat-body">
+      <div class="project-list">
+        <div class="project-row">
+          <span class="proj-brand">Fiction Shorts</span>
+          <span class="proj-title">Orange-Peeling — Published Microfiction (EN)</span>
+          <span class="proj-type">Fiction · Published</span>
+        </div>
+        <div class="project-row">
+          <span class="proj-brand">Medium</span>
+          <span class="proj-title"><a href="https://medium.com/@lidiamiletteartigas" target="_blank">Essays &amp; Writing →</a></span>
+          <span class="proj-type">Essays · Creative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEHANCE -->
+  <div class="category-block">
+    <div class="category-header" onclick="toggle(this)">
+      <div class="cat-index"><span class="toggle">+</span> Design</div>
+      <div class="cat-name">Visual &amp; Creative Work</div>
+    </div>
+    <div class="cat-body">
+      <div class="project-list">
+        <div class="project-row">
+          <span class="proj-brand">Behance</span>
+          <span class="proj-title"><a href="https://www.behance.net/lidiamiletedc8" target="_blank">Visual Portfolio →</a></span>
+          <span class="proj-type">Design · Direction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <span class="about-label">About</span>
+  <div class="about-text">
+    <p>
+      I'm a social media creative evolving into brand strategy — working across food, beauty, and personal care. My background spans campaign development, PR activations, influencer ecosystems, and content strategy for clients including Unilever, Danone, Pastas Gallo, and Gallina Blanca.
+    </p>
+    <p>
+      I also bake my own bread. Which means I understand why someone spends twenty minutes reading the back of a flour bag — and how to write the brand that earns that attention.
+    </p>
+    <p>
+      Currently studying Communication at <a href="https://www.uoc.edu" target="_blank">UOC</a>. Writing on <a href="https://medium.com/@lidiamiletteartigas" target="_blank">Medium</a>. Published fiction on Fiction Shorts.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <span class="contact-label">Contact</span>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:lidiamiletteartigas@gmail.com">
+      lidiamiletteartigas@gmail.com <span>↗</span>
+    </a>
+    <a class="contact-link" href="https://www.linkedin.com/in/lidiamiletteartigascopy/" target="_blank">
+      LinkedIn <span>↗</span>
+    </a>
+    <a class="contact-link" href="https://vimeo.com/lidiamiletteartigas" target="_blank">
+      Vimeo <span>↗</span>
+    </a>
+    <a class="contact-link" href="https://medium.com/@lidiamiletteartigas" target="_blank">
+      Medium <span>↗</span>
+    </a>
+    <a class="contact-link" href="https://www.behance.net/lidiamiletedc8" target="_blank">
+      Behance <span>↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Lídia Milette Artigas — Creative Strategist</span>
+  <span>Barcelona, 2025</span>
+</footer>
+
+<script>
+function toggle(header) {
+  const block = header.closest('.category-block');
+  block.classList.toggle('open');
+}
+</script>
+</body>
+</html>
